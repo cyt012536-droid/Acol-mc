@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-HK">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <meta name="robots" content="noindex,nofollow" /><title>
+    Tiger · 司儀介紹｜ACOL
+  </title>
+  <meta
+    name="description"
+    content="認識 ACOL 香港婚禮及活動司儀團隊，瀏覽主持作品，查詢婚禮、晚宴及品牌活動檔期。"
+  />
+  <link rel="stylesheet" href="../../site.css" />
+  <header>
+    <a href="../../" class="logo"
+      ><img src="../../logo.png" alt="ACOL Emcee | Academy"
+    /></a>
+    <nav id="nav">
+      <a href="../../">首頁</a><a href="../../about/">關於我們</a
+      ><a href="../../founder/">創辦人</a><a href="../../services/">司儀服務</a
+      ><a href="../../team/" aria-current="page">司儀團隊</a
+      ><a href="../../work/">主持作品</a><a href="../../academy/">司儀培訓</a>
+    </nav>
+    <div class="links">
+      <a class="btn" href="../../contact/">查詢檔期</a
+      ><button
+        class="menu"
+        aria-label="導覽選單"
+        aria-expanded="false"
+        aria-controls="nav"
+      >
+        ☰
+      </button>
+    </div>
+  </header>
+  <main>
+    <section class="split profile">
+      <span class="photo" data-rect="1076,1522,440,345,590,409"
+        ><img alt="Tiger 主持照" src="../../Tiger.webp"
+      /></span>
+      <div>
+        <div class="k">舞台劇與配音 · 莊諧並重</div>
+        <h1>Tiger</h1>
+        <p>
+          前舞台劇演員、自由身配音員
+          Tiger，將舞台經驗帶進婚宴。他以陽光大方的風格，讓長輩和朋友一同分享新人的喜悅。
+        </p>
+        <b>主持語言</b>
+        <p>廣東話、普通話、英語</p>
+        <b>部分婚禮場地及地點</b>
+        <p>
+          Rosewood、The Peninsula、St. Regis、跑馬地馬場、Grand Hyatt、Cordis
+        </p>
+        <div class="actions">
+          <a class="btn dark" href="../../contact/?mc=Tiger">查詢 Tiger 檔期</a
+          ><a class="under" href="../../team/">所有司儀</a>
+        </div>
+        <div class="actions">
+          <a
+            class="under"
+            target="_blank"
+            rel="noopener"
+            href="https://www.instagram.com/acol.mctiger/"
+            >@acol.mctiger</a
+          >
+        </div>
+      </div>
+    </section>
+    <section class="albums">
+      <img loading="lazy" src="../../tig.webp" alt="Tiger 婚禮作品" />
+    </section>
+  </main>
+  <footer class="row">
+    <a class="logo" href="../../">ACOL</a
+    ><small>© ACOL Emcee | Academy · Hong Kong</small
+    ><a href="../../team/">司儀團隊</a>
+  </footer>
+  <script src="../../site.js"></script>
+  <script>
+    if (new URLSearchParams(location.search).get("service") === "events") {
+      document.documentElement.classList.add("event");
+      document.querySelectorAll('a[href^="../../contact/"]').forEach((a) => {
+        let u = new URL(a.href);
+        u.searchParams.set("service", "events");
+        a.href = u.href;
+      });
+    }
+  </script>
+</html>

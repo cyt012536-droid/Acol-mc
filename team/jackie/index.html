@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-HK">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <meta name="robots" content="noindex,nofollow" /><title>
+    Jackie · 司儀介紹｜ACOL
+  </title>
+  <meta
+    name="description"
+    content="認識 ACOL 香港婚禮及活動司儀團隊，瀏覽主持作品，查詢婚禮、晚宴及品牌活動檔期。"
+  />
+  <link rel="stylesheet" href="../../site.css" />
+  <header>
+    <a href="../../" class="logo"
+      ><img src="../../logo.png" alt="ACOL Emcee | Academy"
+    /></a>
+    <nav id="nav">
+      <a href="../../">首頁</a><a href="../../about/">關於我們</a
+      ><a href="../../founder/">創辦人</a><a href="../../services/">司儀服務</a
+      ><a href="../../team/" aria-current="page">司儀團隊</a
+      ><a href="../../work/">主持作品</a><a href="../../academy/">司儀培訓</a>
+    </nav>
+    <div class="links">
+      <a class="btn" href="../../contact/">查詢檔期</a
+      ><button
+        class="menu"
+        aria-label="導覽選單"
+        aria-expanded="false"
+        aria-controls="nav"
+      >
+        ☰
+      </button>
+    </div>
+  </header>
+  <main>
+    <section class="split profile">
+      <span class="photo" data-rect="1108,1563,458,336,604,420"
+        ><img alt="Jackie 主持照" src="../../Jackie.webp"
+      /></span>
+      <div>
+        <div class="k">本地及海外婚禮 · 貼心跟進</div>
+        <h1>Jackie</h1>
+        <p>
+          「婚禮是一個晚上的事，婚姻則是一輩子的事。」Jackie
+          從新人日常相處中找出值得分享的片段，現場掌握婚宴節奏，靈活應變，亦曾赴蘇梅島主持婚禮。
+        </p>
+        <b>主持語言</b>
+        <p>廣東話、普通話、英語</p>
+        <b>部分婚禮場地及地點</b>
+        <p>
+          蘇梅島、The Peninsula、Rosewood、St. Regis、Four Seasons、Kerry
+          Hotel、The Murray、香港遊艇會
+        </p>
+        <div class="actions">
+          <a class="btn dark" href="../../contact/?mc=Jackie"
+            >查詢 Jackie 檔期</a
+          ><a class="under" href="../../team/">所有司儀</a>
+        </div>
+        <div class="actions">
+          <a
+            class="under"
+            target="_blank"
+            rel="noopener"
+            href="https://www.instagram.com/acol.mcjackie/"
+            >@acol.mcjackie</a
+          >
+        </div>
+      </div>
+    </section>
+    <section class="albums">
+      <img loading="lazy" src="../../jack1.webp" alt="Jackie 婚禮作品" /><img
+        loading="lazy"
+        src="../../jack2.webp"
+        alt="Jackie 婚禮作品"
+      />
+    </section>
+  </main>
+  <footer class="row">
+    <a class="logo" href="../../">ACOL</a
+    ><small>© ACOL Emcee | Academy · Hong Kong</small
+    ><a href="../../team/">司儀團隊</a>
+  </footer>
+  <script src="../../site.js"></script>
+  <script>
+    if (new URLSearchParams(location.search).get("service") === "events") {
+      document.documentElement.classList.add("event");
+      document.querySelectorAll('a[href^="../../contact/"]').forEach((a) => {
+        let u = new URL(a.href);
+        u.searchParams.set("service", "events");
+        a.href = u.href;
+      });
+    }
+  </script>
+</html>

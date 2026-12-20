@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-HK">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <meta name="robots" content="noindex,nofollow" /><title>
+    香港婚禮及活動司儀 Wedding & Event MC｜ACOL
+  </title>
+  <meta
+    name="description"
+    content="認識 ACOL 香港婚禮及活動司儀團隊，瀏覽主持作品，查詢婚禮、晚宴及品牌活動檔期。"
+  />
+  <link rel="stylesheet" href="./site.css" />
+  <header>
+    <a href="./" class="logo"
+      ><img src="./logo.png" alt="ACOL Emcee | Academy"
+    /></a>
+    <nav id="nav">
+      <a href="./" aria-current="page">首頁</a><a href="./about/">關於我們</a
+      ><a href="./founder/">創辦人</a><a href="./services/">司儀服務</a
+      ><a href="./team/">司儀團隊</a><a href="./work/">主持作品</a
+      ><a href="./academy/">司儀培訓</a>
+    </nav>
+    <div class="links">
+      <a class="btn" href="./contact/">查詢檔期</a
+      ><button
+        class="menu"
+        aria-label="導覽選單"
+        aria-expanded="false"
+        aria-controls="nav"
+      >
+        ☰
+      </button>
+    </div>
+  </header>
+  <main>
+    <section id="hero">
+      <div class="intro">
+        <div class="k">ACOL · Hong Kong</div>
+        <h1>Wedding &amp; <br />Event MC</h1>
+        <div id="subtitle">香港婚禮及活動司儀</div>
+        <a class="btn" href="./team/">認識司儀團隊</a>
+      </div>
+      <div id="stage">
+        <span class="photo" data-rect="1448,2048,614,445,792,634"
+          ><img alt="Jasmine Ho 主持照" src="./Jasmine.webp" /></span
+        ><span class="photo" data-rect="640,640,0,0,640,640"
+          ><img alt="Evelyn 主持 Epson 周年晚宴" src="./epson.webp"
+        /></span>
+        <div class="controls">
+          <button aria-pressed="true">婚禮 Wedding</button><span>/</span
+          ><button aria-pressed="false">活動 Events</button>
+        </div>
+      </div>
+    </section>
+    <section id="home-services">
+      <div class="k">Our Services</div>
+      <h2>司儀服務</h2>
+      <div class="grid">
+        <article>
+          <a href="./wedding/"
+            ><span class="photo" data-rect="1066,1515,22,560,583,462"
+              ><img alt="Iris 主持戶外婚禮" src="./iri.webp"
+            /></span>
+            <h3>婚禮司儀　<small>Wedding MC</small></h3></a
+          >
+          <p>
+            從本地婚宴到海外婚禮，我們由一次訪談開始，將你們相識、相處的點滴寫成一段親友也能投入的故事。
+          </p>
+          <a class="under" href="./wedding/">了解婚禮司儀服務</a>
+        </article>
+        <article>
+          <a href="./events/"
+            ><span class="photo" data-rect="640,640,0,0,640,640"
+              ><img alt="Vicky 主持 Stanley 1913 活動" src="./stanley.webp"
+            /></span>
+            <h3>活動司儀　<small>Event MC</small></h3></a
+          >
+          <p>
+            品牌開幕要讓來賓認識產品，周年晚宴則要讓同事放鬆投入。由嘉賓介紹、台上訪談到頒獎合照，司儀按活動目的和場合安排串場。
+          </p>
+          <a class="under" href="./events/">了解活動司儀服務</a>
+          <a class="under" href="./events/clients/">品牌及場地名單</a>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="row">
+    <a class="logo" href="./">ACOL</a
+    ><small>© ACOL Emcee | Academy · Hong Kong</small
+    ><a href="./team/">司儀團隊</a>
+  </footer>
+  <script src="./site.js"></script>
+  <script>
+    function slide(i) {
+      $("#hero").classList.toggle("business", i === 1);
+      $("#subtitle").textContent = i
+        ? "企業晚宴及品牌活動司儀"
+        : "香港婚禮及活動司儀";
+      let c = $("#hero .intro .btn");
+      c.href = i ? "./events/" : "./team/";
+      c.textContent = i ? "了解活動司儀服務" : "認識司儀團隊";
+      all("#stage .photo").forEach((p, j) => {
+        p.style.opacity = i === j ? 1 : 0;
+        p.setAttribute("aria-hidden", i !== j);
+      });
+      all(".controls button").forEach((b, j) =>
+        b.setAttribute("aria-pressed", i === j),
+      );
+    }
+    all(".controls button").forEach((b, i) => (b.onclick = () => slide(i)));
+    slide(0);
+    let startX;
+    $("#stage").ontouchstart = (e) => (startX = e.touches[0].clientX);
+    $("#stage").ontouchend = (e) => {
+      let d = e.changedTouches[0].clientX - startX;
+      if (Math.abs(d) > 60) slide(d < 0 ? 1 : 0);
+    };
+
+    let target = {
+      hero: "",
+      about: "about",
+      founder: "founder",
+      team: "team",
+      services: "services",
+      work: "work",
+      academy: "academy",
+      contact: "contact",
+    }[location.hash.slice(1)];
+    if (target) location.replace("./" + target + "/");
+  </script>
+</html>
