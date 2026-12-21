@@ -30,7 +30,7 @@ function refresh() {
     count += visible;
   });
   $("#result").textContent = count
-    ? "顯示 " + count + " 項，共 151 項"
+    ? "顯示 " + count + " 項，共 " + all(".clientgroup li").length + " 項"
     : "沒有符合的項目，請試試其他關鍵字或重設分類。";
 }
 categoryButtons.forEach(

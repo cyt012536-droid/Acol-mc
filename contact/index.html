@@ -50,31 +50,115 @@
         >
       </div>
       <form>
-        <label
+        <label class="wide"
           >服務類別<select id="kind">
             <option>婚禮司儀</option>
             <option>活動司儀</option>
             <option>司儀培訓</option>
           </select></label
-        ><label>活動日期<input type="date" id="day" /></label
-        ><label>場地<input id="venue" placeholder="酒店或場地名稱" /></label
-        ><label
-          >心水司儀<select id="mc">
-            <option>請團隊推薦</option>
-            <option>Jasmine Ho</option>
-            <option>Evelyn</option>
-            <option>Connie</option>
-            <option>Vicky</option>
-            <option>Jackie</option>
-            <option>Iris</option>
-            <option>Tiger</option>
-          </select></label
-        ><label class="wide"
-          >其他資料<textarea
-            id="more"
-            rows="3"
-            placeholder="例如午宴或晚宴、賓客人數、主持語言"
-          ></textarea>
+        >
+        <label class="wide" id="topicRow" hidden
+          >活動主題<input
+            id="topic"
+            placeholder="例如品牌新店開幕、公司周年晚宴"
+        /></label>
+        <label data-book>活動日期<input type="date" id="day" /></label>
+        <label data-book
+          >場地<input id="venue" placeholder="酒店或場地名稱"
+        /></label>
+        <fieldset data-book class="wide">
+          <legend>需要司儀的服務時間</legend>
+          <div class="hours">
+            <label>開始時間<input type="time" id="start" /></label
+            ><label>結束時間<input type="time" id="end" /></label>
+          </div>
+          <small id="duration" role="status"></small>
+        </fieldset>
+        <fieldset data-book class="wide">
+          <legend>需要的語言（可多選）</legend>
+          <div class="choices">
+            <label
+              ><input
+                type="checkbox"
+                name="language"
+                value="廣東話"
+              />廣東話</label
+            ><label
+              ><input type="checkbox" name="language" value="英語" />英語</label
+            ><label
+              ><input
+                type="checkbox"
+                name="language"
+                value="普通話"
+              />普通話</label
+            >
+          </div>
+        </fieldset>
+        <fieldset data-book class="wide">
+          <legend>合適的司儀（可多選）</legend>
+          <small id="match" role="status"></small>
+          <div class="choices" id="mc">
+            <label
+              ><input
+                type="checkbox"
+                name="mc"
+                value="Jasmine Ho"
+                data-languages="廣東話,英語,普通話"
+              />Jasmine Ho</label
+            >
+            <label
+              ><input
+                type="checkbox"
+                name="mc"
+                value="Evelyn"
+                data-languages="廣東話,英語"
+              />Evelyn</label
+            >
+            <label
+              ><input
+                type="checkbox"
+                name="mc"
+                value="Connie"
+                data-languages="廣東話,英語,普通話"
+              />Connie</label
+            >
+            <label
+              ><input
+                type="checkbox"
+                name="mc"
+                value="Vicky"
+                data-languages="廣東話"
+              />Vicky</label
+            >
+            <label
+              ><input
+                type="checkbox"
+                name="mc"
+                value="Jackie"
+                data-languages="廣東話,英語,普通話"
+              />Jackie</label
+            >
+            <label
+              ><input
+                type="checkbox"
+                name="mc"
+                value="Iris"
+                data-languages="廣東話,英語,普通話"
+              />Iris</label
+            >
+            <label
+              ><input
+                type="checkbox"
+                name="mc"
+                value="Tiger"
+                data-languages="廣東話,英語,普通話"
+              />Tiger</label
+            >
+          </div>
+          <small>留空可由團隊推薦。實際檔期需另行確認。</small>
+        </fieldset>
+        <label class="wide"
+          >其他資料<textarea id="more" rows="3"></textarea>
         </label>
         <details class="wide">
           <summary>預覽 WhatsApp 訊息</summary>
@@ -97,32 +181,5 @@
     ><a href="../team/">司儀團隊</a>
   </footer>
   <script src="../site.js"></script>
-  <script>
-    function setKind(i) {
-      document.documentElement.classList.toggle("event", i === 1);
-      $("#kind").selectedIndex = i;
-      for (let id of ["day", "venue", "mc"])
-        $("#" + id).parentElement.hidden = i === 2;
-      $("#more").placeholder =
-        i === 2
-          ? "想了解的課程及學習方向"
-          : "例如午宴或晚宴、賓客人數、主持語言";
-    }
-    $("#kind").onchange = (e) => setKind(e.target.selectedIndex);
-
-    let params = new URLSearchParams(location.search);
-    setKind(
-      Math.max(
-        0,
-        ["wedding", "events", "academy"].indexOf(params.get("service")),
-      ),
-    );
-    let name = (params.get("mc") || "").toLowerCase();
-    if (name)
-      $("#mc").selectedIndex = Array.from($("#mc").options).findIndex(
-        (o) => o.text.toLowerCase().split(" ")[0] === name,
-      );
-    if ($("#mc").selectedIndex < 0) $("#mc").selectedIndex = 0;
-  </script>
   <script src="../contact/enquiry.js"></script>
 </html>

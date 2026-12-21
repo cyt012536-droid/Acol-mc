@@ -1296,3 +1296,248 @@ section#featured {
     height: 38px;
   }
 }
+
+/* Team and availability */
+#team .spoken {
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 12px 0;
+  color: #613f42;
+}
+.spoken strong {
+  display: block;
+  letter-spacing: 0.1em;
+  font-size: 12px;
+  color: #84555b;
+}
+#team .people small {
+  margin-top: 5px;
+}
+#team .people a {
+  border-top: 1px solid #d8bcb9;
+  padding: 14px 0;
+}
+#team .people {
+  gap: 38px 2vw;
+}
+#contact [hidden],
+.moments [hidden] {
+  display: none !important;
+}
+#contact form {
+  min-width: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 16px;
+}
+#contact fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+#contact legend {
+  padding: 0;
+  margin: 0 0 5px;
+  font-size: 16px;
+  font-weight: 600;
+}
+#contact small {
+  display: block;
+  font-size: 14px;
+  line-height: 1.6;
+}
+#contact input,
+#contact select {
+  min-width: 0;
+  max-width: 100%;
+  margin-top: 4px;
+}
+.hours {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.choices,
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+}
+.choices label,
+.filters button {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid #bba09c;
+  line-height: 1.5;
+  min-height: 44px;
+  font-size: 15px;
+}
+#contact .choices input {
+  width: 17px;
+  height: 17px;
+  min-height: 0;
+  accent-color: #7b414e;
+  margin: 0;
+  padding: 0;
+}
+.choices label:has(:checked) {
+  background: #f7d5d6;
+  border-color: #874456;
+}
+.event .choices label,
+.filters button {
+  border-color: #8195b1;
+}
+.event .choices label:has(:checked),
+.filters button[aria-pressed="true"] {
+  background: var(--ice);
+  color: var(--navy);
+}
+.choices label:focus-within {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+#duration:not(:empty) {
+  margin-top: 8px;
+}
+#contact #draft {
+  line-height: 1.7;
+}
+@media (max-width: 720px) {
+  #contact form {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #team .people {
+    gap: 25px 15px;
+  }
+  #team .spoken {
+    font-size: 13px;
+  }
+  .choices label,
+  .filters button {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+  #contact input[type="date"],
+  #contact input[type="time"] {
+    appearance: none;
+    display: block;
+  }
+}
+/* Event photographs */
+#jasmine {
+  margin-top: 72px;
+  scroll-margin-top: 35px;
+}
+.moments {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 2vw;
+  margin: 28px 0 40px;
+}
+.moments :is(button, a) {
+  display: block;
+  text-align: left;
+  line-height: 1.6;
+  scroll-margin-top: 32px;
+}
+.moments img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.4;
+  object-fit: cover;
+  object-position: 50% 32%;
+  margin-bottom: 12px;
+}
+.moments b {
+  font:
+    normal 23px/1.4 Georgia,
+    serif;
+}
+.moments small {
+  display: block;
+  font-size: 15px;
+  margin-top: 4px;
+}
+.moments button:hover img,
+.moments a:hover img {
+  opacity: 0.83;
+}
+#viewer {
+  padding: 0;
+  background: #0b1f38;
+  color: white;
+  border: 0;
+  width: min(95vw, 1000px);
+  max-height: 96dvh;
+}
+#viewer::backdrop {
+  background: #061321e8;
+}
+#viewer img {
+  display: block;
+  width: 100%;
+  height: 72dvh;
+  object-fit: contain;
+}
+#viewer div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  line-height: 1.45;
+  padding: 9px;
+}
+#viewer button {
+  color: white;
+  font-size: 24px;
+  min-width: 46px;
+  min-height: 46px;
+}
+#viewer #close {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  background: #102845e6;
+  border-radius: 50%;
+}
+@media (max-width: 760px) {
+  .moments {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 14px;
+  }
+  .moments b {
+    font-size: 19px;
+  }
+  .moments small {
+    font-size: 14px;
+  }
+  .moments img {
+    aspect-ratio: 1;
+  }
+}
+@media (max-width: 520px) {
+  #featured .moments {
+    grid-template-columns: 1fr;
+  }
+  #featured .moments img {
+    aspect-ratio: 1.45;
+  }
+}
+.moments img[src*="17-0"],
+.moments img[src*="27-4"],
+.moments img[src*="50-3"] {
+  object-position: center 43%;
+}
+#contact #match {
+  min-height: 1.6em;
+}
+#featured .moments + .under {
+  display: inline-block;
+  margin-bottom: 22px;
+}
